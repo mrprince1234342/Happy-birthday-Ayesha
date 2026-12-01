@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1a0011">
+    <title>Happy Birthday Ayesha! ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepDark: '#1a0011', plumDark: '#330022', roseGlow: '#ff4d6d',
+                        softPink: '#ff758f', lightPink: '#ffb3c1', warmGold: '#ffd700'
+                    },
+                    fontFamily: {
+                        sans: ['"Poppins"', 'sans-serif'],
+                        cursive: ['"Dancing Script"', 'cursive'],
+                        fancy: ['"Great Vibes"', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body { overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+        body {
+            background: linear-gradient(135deg, #1a0011 0%, #2b001d 40%, #330022 70%, #1a0011 100%);
+            background-attachment: fixed;
+            min-height: 100vh; min-height: 100dvh;
+            color: #ffffff; font-family: 'Poppins', sans-serif; overflow-x: hidden;
+        }
+        .stars-bg {
+            position: fixed; inset: 0; pointer-events: none; z-index: 1;
+            background-image:
+                radial-gradient(1.5px 1.5px at 15% 25%, #ffffff, transparent),
+                radial-gradient(1px 1px at 65% 15%, #ffd700, transparent),
+                radial-gradient(2px 2px at 85% 65%, #ffffff, transparent),
+                radial-gradient(1px 1px at 35% 75%, #ffb3c1, transparent),
+                radial-gradient(1.5px 1.5px at 90% 40%, #ffffff, transparent),
+                radial-gradient(1px 1px at 5% 55%, #ffd700, transparent),
+                radial-gradient(1px 1px at 55% 5%, #ffffff, transparent),
+                radial-gradient(1.5px 1.5px at 75% 85%, #ffb3c1, transparent),
+                radial-gradient(1px 1px at 25% 90%, #ffffff, transparent),
+                radial-gradient(1px 1px at 45% 45%, #ffd700, transparent);
+            animation: twinkle 5s ease-in-out infinite alternate;
+        }
+        @keyframes twinkle { 0% { opacity: 0.35; } 100% { opacity: 0.9; } }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 117, 143, 0.25);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(255, 77, 109, 0.1);
+        }
+        @media (max-width: 640px) {
+            .glass-card { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        }
+        .glass-card-hover { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .shimmer-text {
+            background: linear-gradient(90deg, #ff4d6d, #ffd700, #ff758f, #ffffff, #ff4d6d);
+            background-size: 300% auto; color: transparent; -webkit-text-fill-color: transparent;
+            background-clip: text; -webkit-background-clip: text;
+            animation: shimmer 5s linear infinite;
+        }
+        @keyframes shimmer { 0% { background-position: 0% center; } 100% { background-position: 300% center; } }
+        .glow-gold { text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.3); }
+        .polaroid {
+            background: #ffffff; padding: 12px 12px 35px 12px; border-radius: 8px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6); transition: all 0.4s ease;
+        }
+        #heart-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 10;
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); } 14% { transform: scale(1.15); }
+            28% { transform: scale(1); } 42% { transform: scale(1.15); } 70% { transform: scale(1); }
+        }
+        .animate-heartbeat { animation: heartbeat 1.8s infinite ease-in-out; }
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .spin-ring { animation: spinSlow 8s linear infinite; }
+        .reveal {
+            opacity: 0; transform: translateY(35px);
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .name-ribbon {
+            background: linear-gradient(90deg, transparent, rgba(255, 77, 109, 0.25), rgba(255, 215, 0, 0.25), rgba(255, 77, 109, 0.25), transparent);
+            padding: 6px 0;
+            border-top: 1px solid rgba(255, 179, 193, 0.3);
+            border-bottom: 1px solid rgba(255, 179, 193, 0.3);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .glass-card-hover:hover {
+                background: rgba(255, 77, 109, 0.15);
+                border-color: rgba(255, 179, 193, 0.6);
+                transform: translateY(-8px);
+                box-shadow: 0 20px 40px rgba(255, 77, 109, 0.3);
+            }
+            .polaroid:hover {
+                transform: scale(1.06) rotate(0deg) !important;
+                box-shadow: 0 20px 40px rgba(255, 77, 109, 0.5); z-index: 30;
+            }
+        }
+        @media (hover: none) {
+            .glass-card-hover:active {
+                background: rgba(255, 77, 109, 0.15);
+                border-color: rgba(255, 179, 193, 0.6);
+                transform: scale(0.98);
+            }
+            .polaroid:active {
+                transform: scale(0.97) !important;
+                box-shadow: 0 20px 40px rgba(255, 77, 109, 0.5);
+            }
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a0011; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(#ff4d6d, #ffd700); border-radius: 4px; }
+
+        /* NO BUTTON - runs away! */
+        #no-btn {
+            position: absolute;
+            left: 65%;
+            top: 25%;
+            transition: left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        top 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: left, top;
+        }
+        #no-btn.disable { opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+    </style>
+</head>
+<body class="relative selection:bg-roseGlow selection:text-white">
+
+    <div class="stars-bg"></div>
+    <canvas id="heart-canvas"></canvas>
+
+    <div class="fixed top-3 right-3 sm:top-5 sm:right-5 z-50">
+        <button id="music-btn" onclick="toggleMusic()" class="glass-card px-3 py-2 sm:px-5 sm:py-3 rounded-full flex items-center gap-2 sm:gap-3 text-lightPink font-semibold shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 border border-pink-500/40">
+            <i id="music-icon" class="fa-solid fa-music text-roseGlow text-sm sm:text-base"></i>
+            <span id="music-text" class="text-[10px] sm:text-sm whitespace-nowrap">🎵 Birthday Melody</span>
+        </button>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-10 relative z-20 space-y-14 sm:space-y-20">
+
+        <!-- HERO -->
+        <section class="flex flex-col items-center justify-center text-center space-y-6 sm:space-y-8 pt-4 sm:pt-6">
+            <div class="inline-block reveal">
+                <span class="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-pink-950/70 text-lightPink font-medium text-[10px] sm:text-sm uppercase tracking-widest border border-pink-500/30 shadow-inner">
+                    ✨ 5 May • Meri Bobo Ka Din ✨
+                </span>
+            </div>
+
+            <div class="space-y-3 sm:space-y-4 reveal">
+                <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-cursive shimmer-text font-bold leading-tight drop-shadow-lg">
+                    Happy Birthday, Ayesha!
+                </h1>
+                <p class="text-3xl sm:text-5xl md:text-6xl font-fancy text-warmGold glow-gold">~ Meri Pyari Bobo ~</p>
+                <p class="text-base sm:text-2xl font-cursive text-lightPink max-w-2xl mx-auto pt-2 px-2">
+                    "Aapki ek muskaan pe meri saari duniya qurbaan hai... Meri har dua mein, meri har khushi mein, bas aap ho!" ❤️
+                </p>
+            </div>
+
+            <div class="relative my-4 sm:my-6 cursor-pointer group reveal" onclick="triggerBurstAtCenter(event)">
+                <div class="absolute -inset-6 rounded-full bg-roseGlow/30 blur-2xl group-hover:bg-roseGlow/50 transition-all duration-500"></div>
+                <div class="absolute -inset-3 rounded-full border-2 border-dashed border-warmGold/40 spin-ring"></div>
+                <div class="w-32 h-32 sm:w-44 sm:h-44 rounded-full glass-card flex items-center justify-center shadow-2xl relative border-2 border-pink-400/50">
+                    <i class="fa-solid fa-heart text-5xl sm:text-7xl text-roseGlow animate-heartbeat drop-shadow-md"></i>
+                </div>
+                <p class="text-[10px] sm:text-xs text-lightPink/80 mt-4 font-medium tracking-wider uppercase px-4">~ Touch anywhere to shower Ayesha with love ~ 💖</p>
+            </div>
+
+            <div class="glass-card px-4 sm:px-8 py-3 sm:py-5 rounded-2xl max-w-2xl reveal w-full">
+                <p class="font-cursive text-xl sm:text-3xl text-warmGold italic text-center leading-snug">
+                    "Aap ho toh har din Eid, har din Diwali hai... <br class="hidden sm:block">Meri Bobo, aapke bina ye duniya khali hai."
+                </p>
+            </div>
+
+            <div class="glass-card px-3 sm:px-8 py-3 sm:py-4 rounded-2xl flex items-center justify-around gap-2 sm:gap-10 shadow-xl border border-pink-500/20 reveal w-full max-w-md">
+                <div class="text-center flex-1">
+                    <span class="block text-lg sm:text-3xl font-bold text-roseGlow">1460</span>
+                    <span class="text-[9px] sm:text-xs text-gray-300 font-medium leading-tight">Days of<br class="sm:hidden"> Pure Joy</span>
+                </div>
+                <div class="h-8 sm:h-10 w-px bg-pink-500/30"></div>
+                <div class="text-center flex-1">
+                    <span class="block text-lg sm:text-3xl font-bold text-roseGlow">35040</span>
+                    <span class="text-[9px] sm:text-xs text-gray-300 font-medium leading-tight">Hours of<br class="sm:hidden"> Smiles</span>
+                </div>
+                <div class="h-8 sm:h-10 w-px bg-pink-500/30"></div>
+                <div class="text-center flex-1">
+                    <span class="block text-lg sm:text-3xl font-bold text-warmGold">♾️</span>
+                    <span class="text-[9px] sm:text-xs text-gray-300 font-medium leading-tight">Infinite<br class="sm:hidden"> Love</span>
+                </div>
+            </div>
+
+            <a href="#gallery-section" class="pt-2 sm:pt-4 animate-bounce inline-block text-softPink hover:text-roseGlow transition-colors">
+                <i class="fa-solid fa-chevron-down text-2xl"></i>
+            </a>
+        </section>
+
+        <div class="name-ribbon text-center">
+            <p class="font-fancy text-2xl sm:text-3xl text-warmGold/80 tracking-wide">~ 4 Saal Ka Pyara Safar • Meri Bobo ~</p>
+        </div>
+
+        <!-- GALLERY -->
+        <section id="gallery-section" class="space-y-8 sm:space-y-10 scroll-mt-10 reveal">
+            <div class="text-center space-y-3 px-2">
+                <span class="text-[10px] sm:text-xs font-bold tracking-widest text-warmGold uppercase">Precious Moments With My Bobo</span>
+                <h2 class="text-3xl sm:text-6xl font-cursive text-roseGlow font-bold">Our Beautiful Memories 📸</h2>
+                <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto">Har tasveer me ek kahani hai — aur wo kahani hai "Ayesha & Me" 💕</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 pt-4">
+                <div class="polaroid transform -rotate-3 hover:rotate-0">
+                    <div class="w-full h-56 sm:h-64 overflow-hidden rounded">
+                        <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80" alt="Ayesha smile" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <span class="block text-center font-cursive text-xl sm:text-2xl text-gray-800 mt-3 font-bold">Your Magical Smile ✨</span>
+                    <p class="text-center text-[11px] sm:text-xs text-gray-500 italic mt-1 px-1">"Aapki hansi hi mera jahan hai, Ayesha"</p>
+                </div>
+
+                <div class="polaroid transform rotate-2 hover:rotate-0">
+                    <div class="w-full h-56 sm:h-64 overflow-hidden rounded">
+                        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80" alt="Holding hands" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <span class="block text-center font-cursive text-xl sm:text-2xl text-gray-800 mt-3 font-bold">Hand in Hand 🤝</span>
+                    <p class="text-center text-[11px] sm:text-xs text-gray-500 italic mt-1 px-1">"Har raste par meri Bobo ka sath chahiye"</p>
+                </div>
+
+                <div class="polaroid transform -rotate-2 hover:rotate-0">
+                    <div class="w-full h-56 sm:h-64 overflow-hidden rounded">
+                        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80" alt="Sunset romance" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <span class="block text-center font-cursive text-xl sm:text-2xl text-gray-800 mt-3 font-bold">Golden Moments 🌅</span>
+                    <p class="text-center text-[11px] sm:text-xs text-gray-500 italic mt-1 px-1">"Every second with my Ayesha is precious"</p>
+                </div>
+
+                <div class="polaroid transform rotate-3 hover:rotate-0">
+                    <div class="w-full h-56 sm:h-64 overflow-hidden rounded">
+                        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" alt="Birthday celebration" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <span class="block text-center font-cursive text-xl sm:text-2xl text-gray-800 mt-3 font-bold">Celebration of You 🎂</span>
+                    <p class="text-center text-[11px] sm:text-xs text-gray-500 italic mt-1 px-1">"5 May — meri jaan Ayesha ka din"</p>
+                </div>
+
+                <div class="polaroid transform -rotate-1 hover:rotate-0">
+                    <div class="w-full h-56 sm:h-64 overflow-hidden rounded">
+                        <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=800&q=80" alt="Sweet Hug" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <span class="block text-center font-cursive text-xl sm:text-2xl text-gray-800 mt-3 font-bold">Warmest Hugs 🤗</span>
+                    <p class="text-center text-[11px] sm:text-xs text-gray-500 italic mt-1 px-1">"Meri Bobo ki aagosh me mera sukoon hai"</p>
+                </div>
+
+                <div class="polaroid transform rotate-2 hover:rotate-0">
+                    <div class="w-full h-56 sm:h-64 overflow-hidden rounded">
+                        <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80" alt="Joyful laughter" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <span class="block text-center font-cursive text-xl sm:text-2xl text-gray-800 mt-3 font-bold">Pure Happiness 😄</span>
+                    <p class="text-center text-[11px] sm:text-xs text-gray-500 italic mt-1 px-1">"May Ayesha's smile stay forever bright"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- REASONS -->
+        <section class="space-y-8 sm:space-y-10 reveal">
+            <div class="text-center space-y-3 px-2">
+                <span class="text-[10px] sm:text-xs font-bold tracking-widest text-warmGold uppercase">Secret Reasons</span>
+                <h2 class="text-3xl sm:text-6xl font-cursive text-roseGlow font-bold">Reasons Why I Love You, Ayesha 💕</h2>
+                <p class="text-xs sm:text-sm text-gray-300">Click on any card to reveal why my Bobo means the world to me!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6" id="reasons-container"></div>
+        </section>
+
+        <!-- 💖 LOVE QUESTION SECTION (NEW) -->
+        <section class="reveal">
+            <div class="glass-card p-5 sm:p-14 rounded-3xl text-center space-y-5 sm:space-y-6 relative overflow-hidden border-2 border-pink-400/50 shadow-2xl">
+                <div class="absolute -right-10 -top-10 opacity-10 text-warmGold pointer-events-none">
+                    <i class="fa-solid fa-question text-[180px]"></i>
+                </div>
+                <div class="relative">
+                    <div class="inline-block p-4 sm:p-5 rounded-full bg-pink-950/80 text-roseGlow mb-3 border border-pink-500/30">
+                        <i class="fa-solid fa-heart text-3xl sm:text-4xl animate-heartbeat"></i>
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-cursive font-bold text-roseGlow leading-tight">
+                        Ek Chhoti Si Sawaal... 💕
+                    </h2>
+                    <p class="font-cursive text-xl sm:text-3xl text-lightPink mt-3">
+                        "Ayesha, kya aap mujhse sach mein pyar karti hain?"
+                    </p>
+                    <p class="text-[11px] sm:text-sm text-gray-400 mt-1 italic">(Sach-sach batao... 🙈)</p>
+                </div>
+
+                <div id="button-container" class="relative h-64 sm:h-56 flex items-center justify-center mt-2">
+                    <button id="yes-btn" onclick="showLoveNote()" class="px-6 sm:px-10 py-3 sm:py-4 rounded-full bg-gradient-to-r from-roseGlow via-pink-600 to-warmGold text-white font-bold text-base sm:text-lg shadow-2xl hover:shadow-pink-500/50 hover:scale-110 active:scale-95 transition-all duration-300 flex items-center gap-2 z-10">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Haan, Bilkul! 💖</span>
+                    </button>
+                    <button id="no-btn" class="px-5 sm:px-8 py-2.5 sm:py-3.5 rounded-full bg-gray-700/80 text-white font-bold text-sm sm:text-lg shadow-xl">
+                        Nahi 🙈
+                    </button>
+                </div>
+
+                <p id="no-message" class="text-xs sm:text-base text-pink-300 font-cursive italic min-h-[1.5rem] transition-all duration-300"></p>
+
+                <!-- LOVE NOTE (hidden until Yes) -->
+                <div id="love-note" class="hidden mt-6 p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-pink-900/50 to-roseGlow/20 border-2 border-pink-400/50 text-left space-y-3" style="opacity: 0; transform: translateY(20px); transition: all 0.8s ease;">
+                    <p class="text-center text-4xl">💖</p>
+                    <p class="font-cursive text-2xl sm:text-3xl text-warmGold text-center font-bold leading-tight">
+                        Aapki "Haan" ne meri duniya roshan kar di!
+                    </p>
+                    <div class="font-cursive text-base sm:text-xl text-pink-100 leading-relaxed space-y-3">
+                        <p>Ayesha, jaanti hain? Jab aap mujhse pyar karti hain, toh har mushkil aasan ho jaati hai, har andhera ujla ho jata hai. Aapka pyar meri sabse badi daulat hai.</p>
+                        <p>4 saal se aap mere saath ho... aur main dua karta hoon ke ye safar kabhi khatam na ho. Har subah aapke naam, har raat aapke khwab.</p>
+                        <p>Aap hamesha muskurati raho, meri Bobo... kyunki aapki muskaan hi meri duniya hai. 🌹</p>
+                    </div>
+                    <p class="text-right text-warmGold font-cursive text-xl sm:text-2xl pt-2">— Aapka, hamesha ❤️</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LETTER -->
+        <section class="scroll-mt-10 reveal">
+            <div class="glass-card p-5 sm:p-14 rounded-3xl relative overflow-hidden border border-pink-500/30 shadow-2xl">
+                <div class="absolute -right-12 -bottom-12 opacity-5 text-roseGlow pointer-events-none">
+                    <i class="fa-solid fa-heart text-[280px]"></i>
+                </div>
+                <div class="absolute top-4 left-4 sm:left-6 opacity-10 pointer-events-none">
+                    <p class="font-fancy text-5xl sm:text-6xl text-warmGold">Bobo</p>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-6 sm:space-y-8 relative">
+                    <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3 border-b border-pink-500/30 pb-3 sm:pb-4">
+                        <h2 class="text-2xl sm:text-5xl font-cursive font-bold text-roseGlow flex items-center gap-2 sm:gap-3">
+                            <i class="fa-solid fa-feather-pointed text-warmGold text-lg sm:text-2xl"></i>
+                            My Deepest Love Letter
+                        </h2>
+                        <span class="text-[10px] sm:text-xs font-semibold px-3 py-1 sm:px-4 sm:py-1.5 bg-roseGlow/20 text-lightPink rounded-full border border-pink-500/40 whitespace-nowrap">For My Bobo 💌</span>
+                    </div>
+
+                    <div id="letter-content" class="text-base sm:text-2xl font-cursive leading-relaxed text-pink-100 space-y-4 sm:space-y-6">
+                        <p class="text-xl sm:text-3xl text-warmGold font-bold">Meri Pyari Bobo,</p>
+                        <p>Happy Birthday! Ye din mere liye sab se zyaada khaas hai, kyunki aaj ke din is duniya mein wo pyara sa insaan aaya jiske aane se meri zindagi mukammal ho gayi — <span class="text-warmGold font-bold">meri Ayesha</span>.</p>
+                        <p>Aapki choti choti baatein, aapki cute si hansi, aur aapka mujhko bina wajah samajhna—ye sab meri zindagi ke sabse haseen tohfe hain. When I look at you, Ayesha, I see my best friend, my soulmate, and my forever home.</p>
+                        <p>Har din aapke sath bitaya hua pal ek khwab jaisa lagta hai. Meri bas yahi dua hai ke aapki aankho me kabhi koi aansu na aaye, bas hansi aur khushiyan hi khushiyan hon. Meri Bobo, aap hamesha muskurati raho — kyunki aapki muskaan hi meri duniya hai.</p>
+                        <p class="text-xl sm:text-3xl text-roseGlow font-bold pt-4 text-right">
+                            Forever & Always Yours, ❤️<br>
+                            <span class="text-warmGold text-lg sm:text-2xl">— Aapka, hamesha</span>
+                        </p>
+                    </div>
+
+                    <div class="pt-2 sm:pt-4 flex justify-end">
+                        <button onclick="typewriterEffect()" class="text-[10px] sm:text-xs bg-pink-900/50 hover:bg-roseGlow/30 text-lightPink px-3 py-2 sm:px-4 sm:py-2 rounded-xl transition-all border border-pink-500/30 font-medium">
+                            ✨ Replay Letter Typing Effect
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GIFT BOX -->
+        <section class="py-4 sm:py-6 reveal">
+            <div class="glass-card p-6 sm:p-14 rounded-3xl text-center space-y-5 sm:space-y-6 relative overflow-hidden border-2 border-pink-500/40 shadow-2xl">
+                <div class="inline-block p-4 sm:p-5 rounded-full bg-pink-950/80 text-roseGlow mb-2 border border-pink-500/30">
+                    <i class="fa-solid fa-gift text-4xl sm:text-5xl animate-bounce"></i>
+                </div>
+                <h2 class="text-3xl sm:text-6xl font-cursive font-bold text-roseGlow">A Special Surprise for My Bobo! 🎁</h2>
+                <p class="text-gray-300 max-w-lg mx-auto text-xs sm:text-base px-2">
+                    I wrapped my whole heart inside this virtual gift box for you, Ayesha. Click below to unwrap your special birthday melody & surprise!
+                </p>
+                <div class="pt-3 sm:pt-4">
+                    <button onclick="openSurpriseModal()" class="px-6 py-3 sm:px-10 sm:py-4 rounded-full bg-gradient-to-r from-roseGlow via-pink-600 to-warmGold text-white font-bold text-base sm:text-lg shadow-2xl hover:shadow-pink-500/50 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2 sm:gap-3 mx-auto">
+                        <i class="fa-solid fa-box-open text-lg sm:text-xl"></i>
+                        <span>Unwrap Ayesha's Gift 💖</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center py-8 sm:py-10 border-t border-pink-500/20 space-y-2 sm:space-y-3 reveal px-2">
+            <p class="font-fancy text-3xl sm:text-5xl text-warmGold glow-gold">Meri Bobo ❤️</p>
+            <p class="font-cursive text-xl sm:text-2xl text-roseGlow">5 May • The Day My World Got Brighter</p>
+            <p class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-widest">Happy Birthday Meri Jaan • Always & Forever</p>
+        </footer>
+
+    </div>
+
+    <!-- MODAL -->
+    <div id="surprise-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="glass-card max-w-md w-full p-5 sm:p-8 rounded-3xl text-center space-y-4 sm:space-y-6 transform scale-95 transition-transform duration-300 border-2 border-pink-500/50 relative shadow-2xl bg-plumDark/90 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeSurpriseModal()" class="absolute top-3 right-3 sm:top-4 sm:right-4 text-gray-400 hover:text-roseGlow text-xl sm:text-2xl w-10 h-10 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-16 h-16 sm:w-20 sm:h-20 bg-roseGlow/20 text-roseGlow rounded-full flex items-center justify-center mx-auto text-3xl sm:text-4xl shadow-inner border border-pink-500/40">🎂</div>
+            <div class="space-y-1 sm:space-y-2">
+                <h3 class="text-2xl sm:text-4xl font-cursive font-bold text-roseGlow leading-tight">Happy Birthday Meri Jaan Ayesha!</h3>
+                <p class="font-fancy text-xl sm:text-2xl text-warmGold">~ Meri Pyari Bobo ~</p>
+                <p class="text-xs sm:text-sm text-lightPink italic pt-1">"Aap paas ho ya door, har lamha aapka khayal rehta hai."</p>
+            </div>
+            <div class="bg-black/40 p-4 sm:p-5 rounded-2xl border border-pink-500/30 text-xs sm:text-sm text-gray-200 leading-relaxed text-left space-y-2 sm:space-y-3">
+                <p class="text-warmGold font-semibold">🎁 My Promises To My Bobo:</p>
+                <ul class="space-y-2 text-[11px] sm:text-sm text-gray-300">
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-heart text-roseGlow text-[10px] mt-1 flex-shrink-0"></i> <span>To always make you smile every single day.</span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-heart text-roseGlow text-[10px] mt-1 flex-shrink-0"></i> <span>To stand by you through every high and low.</span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-heart text-roseGlow text-[10px] mt-1 flex-shrink-0"></i> <span>To love you unconditionally, forever and ever!</span></li>
+                    <li class="flex items-start gap-2"><i class="fa-solid fa-heart text-warmGold text-[10px] mt-1 flex-shrink-0"></i> <span>To always be your safe place, Ayesha. 💛</span></li>
+                </ul>
+            </div>
+            <button onclick="startBirthdayMelody(); triggerGrandConfetti();" class="w-full py-3 sm:py-3.5 bg-gradient-to-r from-roseGlow to-pink-600 text-white font-bold rounded-xl shadow-xl hover:brightness-110 transition-all text-xs sm:text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-music"></i>
+                Play Happy Birthday Tune & Celebrate! 🎉
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const isMobile = window.matchMedia('(max-width: 640px)').matches;
+
+        /* ===== 1. HEART CANVAS ===== */
+        const canvas = document.getElementById('heart-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y, isBurst = false) {
+                this.x = x !== undefined ? x : Math.random() * canvas.width;
+                this.y = y !== undefined ? y : canvas.height + Math.random() * 50;
+                this.size = Math.random() * 14 + 8;
+                this.speedY = isBurst ? (Math.random() - 0.5) * 6 : -(Math.random() * 1.5 + 0.6);
+                this.speedX = isBurst ? (Math.random() - 0.5) * 6 : Math.sin(Math.random() * Math.PI) * 0.8;
+                this.opacity = Math.random() * 0.6 + 0.4;
+                this.color = `hsla(${Math.random() * 40 + 330}, 100%, 65%, ${this.opacity})`;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotSpeed = (Math.random() - 0.5) * 0.03;
+                this.isBurst = isBurst;
+                this.life = 100;
+            }
+            update() {
+                this.y += this.speedY; this.x += this.speedX; this.rotation += this.rotSpeed;
+                if (this.isBurst) { this.speedY += 0.05; this.life -= 1.5; this.opacity = this.life / 100; }
+                else if (this.y < -30) { this.y = canvas.height + 20; this.x = Math.random() * canvas.width; }
+            }
+            draw() {
+                ctx.save(); ctx.translate(this.x, this.y); ctx.rotate(this.rotation);
+                ctx.fillStyle = this.color; ctx.beginPath();
+                const tc = this.size * 0.3;
+                ctx.moveTo(0, tc);
+                ctx.bezierCurveTo(0, 0, -this.size / 2, 0, -this.size / 2, tc);
+                ctx.bezierCurveTo(-this.size / 2, (this.size + tc) / 2, 0, this.size, 0, this.size);
+                ctx.bezierCurveTo(0, this.size, this.size / 2, (this.size + tc) / 2, this.size / 2, tc);
+                ctx.bezierCurveTo(this.size / 2, 0, 0, 0, 0, tc);
+                ctx.closePath(); ctx.fill(); ctx.restore();
+            }
+        }
+        const initP = isMobile ? 22 : 40;
+        for (let i = 0; i < initP; i++) particles.push(new Particle());
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i]; p.update(); p.draw();
+                if (p.isBurst && p.life <= 0) particles.splice(i, 1);
+            }
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+
+        window.addEventListener('click', (e) => {
+            if (e.target.closest('button') || e.target.closest('.polaroid') || e.target.closest('.reason-card') || e.target.closest('a')) return;
+            spawnHeartBurst(e.clientX, e.clientY);
+        });
+        function spawnHeartBurst(x, y) {
+            const count = isMobile ? 12 : 20;
+            for (let i = 0; i < count; i++) particles.push(new Particle(x, y, true));
+        }
+        function triggerBurstAtCenter(e) {
+            const x = e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : window.innerWidth / 2);
+            const y = e.clientY || (e.touches && e.touches[0] ? e.touches[0].clientY : window.innerHeight / 2);
+            spawnHeartBurst(x, y); triggerGrandConfetti();
+        }
+
+        /* ===== 2. MUSIC ===== */
+        let audioCtx = null, isMusicPlaying = false, melodyLoopTimeout = null;
+        function initAudioContext() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+        const birthdayMelody = [
+            { note: 264, duration: 0.35 }, { note: 264, duration: 0.25 }, { note: 297, duration: 0.60 },
+            { note: 264, duration: 0.60 }, { note: 352, duration: 0.60 }, { note: 330, duration: 1.00 },
+            { note: 264, duration: 0.35 }, { note: 264, duration: 0.25 }, { note: 297, duration: 0.60 },
+            { note: 264, duration: 0.60 }, { note: 396, duration: 0.60 }, { note: 352, duration: 1.00 },
+            { note: 264, duration: 0.35 }, { note: 264, duration: 0.25 }, { note: 528, duration: 0.60 },
+            { note: 440, duration: 0.60 }, { note: 352, duration: 0.60 }, { note: 330, duration: 0.60 },
+            { note: 297, duration: 0.80 }, { note: 470, duration: 0.35 }, { note: 470, duration: 0.25 },
+            { note: 440, duration: 0.60 }, { note: 352, duration: 0.60 }, { note: 396, duration: 0.60 },
+            { note: 352, duration: 1.20 }
+        ];
+        function playSingleTone(freq, duration, startOffset) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime + startOffset);
+            const now = audioCtx.currentTime + startOffset;
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.2, now + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(now); osc.stop(now + duration + 0.05);
+        }
+        function playFullMelody() {
+            if (!isMusicPlaying) return;
+            initAudioContext();
+            let t = 0;
+            birthdayMelody.forEach(item => { playSingleTone(item.note, item.duration, t); t += item.duration + 0.08; });
+            melodyLoopTimeout = setTimeout(() => { if (isMusicPlaying) playFullMelody(); }, (t + 1.2) * 1000);
+        }
+        function toggleMusic() {
+            initAudioContext();
+            const btnText = document.getElementById('music-text');
+            const btnIcon = document.getElementById('music-icon');
+            if (!isMusicPlaying) {
+                isMusicPlaying = true;
+                btnText.textContent = "Playing 🎶";
+                btnIcon.classList.add('animate-spin');
+                playFullMelody();
+            } else {
+                isMusicPlaying = false;
+                btnText.textContent = "🎵 Birthday Melody";
+                btnIcon.classList.remove('animate-spin');
+                if (melodyLoopTimeout) clearTimeout(melodyLoopTimeout);
+            }
+        }
+        function startBirthdayMelody() { if (!isMusicPlaying) toggleMusic(); }
+
+        /* ===== 3. REASONS ===== */
+        const reasonsList = [
+            { title: "1. Your Pure Heart of Gold 💛", short: "Jiss tarah aap sabka khayal rakhte hain...", full: "Ayesha, aapki softness aur sabke liye care karna mujhe har roz aapse dobara pyar karne par majboor karta hai." },
+            { title: "2. That Magical Smile 😄", short: "Aapki hansi meri sabse badi khushi hai!", full: "Whenever you smile, Ayesha, all my stress instantly vanishes. Your laugh is my absolute favorite sound in the world." },
+            { title: "3. Unconditional Support 🤝", short: "In every situation, you stand right by me...", full: "Bina kisi judgement ke meri baatein sunna aur hamesha mujhe encourage karna—you are my biggest strength, meri Bobo." },
+            { title: "4. Cute Little Tantrums 🙈", short: "Aapka wo pyaara sa gussa aur bachpana...", full: "Honestly, even when you get mad, you look so incredibly adorable! I love all your little quirks, Ayesha." },
+            { title: "5. Endless Conversations 💬", short: "Khabar hi nahi rehti waqt kahan guzar gaya...", full: "Late-night deep talks or completely random silliness—with you, every single minute feels like magic, my Bobo." },
+            { title: "6. You Complete My World 🌟", short: "Aapke sath reh kar lagta hai main complete hoon...", full: "You bring out the best version of me. Thank you for being my soulmate, my best friend, and my forever Bobo." }
+        ];
+        function renderReasons() {
+            const c = document.getElementById('reasons-container');
+            c.innerHTML = reasonsList.map((r, i) => `
+                <div onclick="toggleReasonCard(${i})" class="reason-card glass-card glass-card-hover p-5 sm:p-6 rounded-2xl cursor-pointer border border-pink-500/30">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-bold text-roseGlow text-base sm:text-lg">${r.title}</h3>
+                        <i id="reason-icon-${i}" class="fa-solid fa-chevron-down text-lightPink transition-transform duration-300 flex-shrink-0"></i>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-300 mt-2 font-medium">${r.short}</p>
+                    <div id="reason-body-${i}" class="hidden mt-4 pt-3 border-t border-pink-500/20 text-xs sm:text-sm text-pink-100 leading-relaxed bg-black/30 p-4 rounded-xl">${r.full}</div>
+                </div>
+            `).join('');
+        }
+        renderReasons();
+        function toggleReasonCard(i) {
+            const b = document.getElementById(`reason-body-${i}`);
+            const ic = document.getElementById(`reason-icon-${i}`);
+            if (b.classList.contains('hidden')) { b.classList.remove('hidden'); ic.style.transform = 'rotate(180deg)'; }
+            else { b.classList.add('hidden'); ic.style.transform = 'rotate(0deg)'; }
+        }
+
+        /* ===== 4. TYPEWRITER ===== */
+        const letterText = `Meri Pyari Bobo,
+
+Happy Birthday! Ye din mere liye sab se zyaada khaas hai, kyunki aaj ke din is duniya mein wo pyara sa insaan aaya jiske aane se meri zindagi mukammal ho gayi — meri Ayesha.
+
+Aapki choti choti baatein, aapki cute si hansi, aur aapka mujhko bina wajah samajhna—ye sab meri zindagi ke sabse haseen tohfe hain. When I look at you, Ayesha, I see my best friend, my soulmate, and my forever home.
+
+Har din aapke sath bitaya hua pal ek khwab jaisa lagta hai. Meri bas yahi dua hai ke aapki aankho me kabhi koi aansu na aaye, bas hansi aur khushiyan hi khushiyan hon. Meri Bobo, aap hamesha muskurati raho — kyunki aapki muskaan hi meri duniya hai.
+
+Forever & Always Yours, ❤️
+— Aapka, hamesha`;
+        function typewriterEffect() {
+            const c = document.getElementById('letter-content');
+            c.innerHTML = ''; let i = 0;
+            function type() {
+                if (i < letterText.length) {
+                    c.innerHTML += (letterText.charAt(i) === '\n') ? '<br>' : letterText.charAt(i);
+                    i++; setTimeout(type, 22);
+                }
+            }
+            type();
+        }
+
+        /* ===== 5. MODAL + CONFETTI ===== */
+        function openSurpriseModal() {
+            const m = document.getElementById('surprise-modal');
+            m.classList.remove('opacity-0', 'pointer-events-none');
+            m.querySelector('div').classList.remove('scale-95');
+            m.querySelector('div').classList.add('scale-100');
+            triggerGrandConfetti();
+        }
+        function closeSurpriseModal() {
+            const m = document.getElementById('surprise-modal');
+            m.classList.add('opacity-0', 'pointer-events-none');
+            m.querySelector('div').classList.remove('scale-100');
+            m.querySelector('div').classList.add('scale-95');
+        }
+        function triggerGrandConfetti() {
+            const count = isMobile ? 120 : 200;
+            const defaults = { origin: { y: 0.7 } };
+            function fire(r, o) { confetti({ ...defaults, ...o, particleCount: Math.floor(count * r) }); }
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        }
+
+        /* ===== 6. SCROLL REVEAL ===== */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        /* ===== 7. 💖 NO BUTTON THAT RUNS AWAY + LOVE NOTE ===== */
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const buttonContainer = document.getElementById('button-container');
+        const noMessage = document.getElementById('no-message');
+        const noMsgs = [
+            "Arre! 'Nahi' toh bhaag gaya 🙈",
+            "Aap 'Nahi' nahi keh sakti 😜",
+            "Chalo ab 'Haan' dabao na! 💖",
+            "Dekha? 'Nahi' kaam hi nahi karta 😌",
+            "Aapka dil bhi kehta hai 'Haan' 💕",
+            "Meri Bobo jhooth nahi bol sakti 🥰",
+            "Bas ek 'Haan' se sab theek ho jayega 🌹"
+        ];
+        let noAttempts = 0;
+
+        function moveNoButton() {
+            const cRect = buttonContainer.getBoundingClientRect();
+            const bRect = noBtn.getBoundingClientRect();
+            const maxX = Math.max(10, cRect.width - bRect.width - 10);
+            const maxY = Math.max(10, cRect.height - bRect.height - 10);
+
+            let newX, newY, tries = 0;
+            do {
+                newX = Math.random() * maxX;
+                newY = Math.random() * maxY;
+                tries++;
+            } while (tries < 5 && Math.hypot(newX - noBtn.offsetLeft, newY - noBtn.offsetTop) < 40);
+
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+
+            if (noAttempts < noMsgs.length) {
+                noMessage.textContent = noMsgs[noAttempts];
+            } else {
+                noMessage.textContent = noMsgs[noMsgs.length - 1];
+            }
+            noAttempts++;
+        }
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNoButton(); }, { passive: false });
+        noBtn.addEventListener('click', (e) => { e.preventDefault(); moveNoButton(); });
+
+        function showLoveNote() {
+            yesBtn.innerHTML = '<i class="fa-solid fa-heart animate-heartbeat"></i> <span>I love you too! 💖</span>';
+            yesBtn.style.pointerEvents = 'none';
+            noBtn.classList.add('disable');
+            noMessage.textContent = "Awwww... yehi sunna tha! 🥹❤️";
+
+            const note = document.getElementById('love-note');
+            note.classList.remove('hidden');
+            setTimeout(() => {
+                note.style.opacity = '1';
+                note.style.transform = 'translateY(0)';
+                note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 60);
+
+            triggerGrandConfetti();
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    spawnHeartBurst(window.innerWidth * (0.2 + Math.random() * 0.6), window.innerHeight * 0.5);
+                }, i * 180);
+            }
+            setTimeout(() => {
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => {
+                        spawnHeartBurst(window.innerWidth * (0.1 + Math.random() * 0.8), window.innerHeight * 0.3);
+                    }, i * 150);
+                }
+            }, 800);
+        }
+    </script>
+</body>
+</html>
